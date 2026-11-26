@@ -1,4 +1,4 @@
-module JavaScript.Chrome.WebNavigation (OnBeforeNavigateDetails, onBeforeNavigate, OnCommittedDetails, onCommitted, OnCompletedDetails, onCompleted, OnHistoryStateUpdatedDetails, onHistoryStateUpdated) where
+module JavaScript.Chrome.WebNavigation (OnBeforeNavigateDetails, onBeforeNavigate, OnCommittedDetails, onCommitted, OnCompletedDetails, onCompleted, OnHistoryStateUpdatedDetails, onHistoryStateUpdated, OnCreatedNavigationTargetDetails, onCreatedNavigationTarget) where
 
 import Prelude
 
@@ -46,3 +46,14 @@ type OnHistoryStateUpdatedDetails =
     }
 
 foreign import onHistoryStateUpdated :: Event "webNavigation.onHistoryStateUpdated" (OnHistoryStateUpdatedDetails -> Effect Unit)
+
+type OnCreatedNavigationTargetDetails =
+    { sourceTabId :: Int
+    , sourceProcessId :: Int
+    , sourceFrameId :: Int
+    , url :: String
+    , tabId :: Int
+    , timeStamp :: Number
+    }
+
+foreign import onCreatedNavigationTarget :: Event "webNavigation.onCreatedNavigationTarget" (OnCreatedNavigationTargetDetails -> Effect Unit)
