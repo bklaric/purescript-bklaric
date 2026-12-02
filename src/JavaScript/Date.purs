@@ -1,4 +1,4 @@
-module JavaScript.Date (Date, now, localDate, toISOString, getTime, getUTCFullYear, getUTCMonth, getUTCDate) where
+module JavaScript.Date (Date, now, localDate, toISOString, getTime, getFullYear, getMonth, getDate, getUTCFullYear, getUTCMonth, getUTCDate) where
 
 import Prelude
 
@@ -39,6 +39,14 @@ foreign import toISOString :: Date -> Effect String
 -- Milliseconds since the epoch. A Number rather than an Int because the value
 -- has been outside Int's 32-bit range since 1970 plus 25 days.
 foreign import getTime :: Date -> Number
+
+-- The local-time calendar parts, as the user's clock reads them.
+foreign import getFullYear :: Date -> Int
+
+-- 0-based, as in JavaScript.
+foreign import getMonth :: Date -> Int
+
+foreign import getDate :: Date -> Int
 
 foreign import getUTCFullYear :: Date -> Int
 

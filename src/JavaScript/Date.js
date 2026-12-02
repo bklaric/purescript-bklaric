@@ -8,6 +8,12 @@ export const toISOString = (date) => () => date.toISOString()
 
 export const getTime = (date) => date.getTime()
 
+export const getFullYear = (date) => date.getFullYear()
+
+export const getMonth = (date) => date.getMonth()
+
+export const getDate = (date) => date.getDate()
+
 export const getUTCFullYear = (date) => date.getUTCFullYear()
 
 export const getUTCMonth = (date) => date.getUTCMonth()
