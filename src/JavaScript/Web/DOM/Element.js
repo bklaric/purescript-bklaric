@@ -49,6 +49,8 @@ export const _querySelectorAll = (selector) => (element) => () => element.queryS
 
 export const _closest = (selector) => (element) => () => element.closest(selector)
 
+export const _matches = (selector) => (element) => () => element.matches(selector)
+
 export const _id = (element) => () => element.id
 
 export const _setId = (id) => (element) => () => element.id = id

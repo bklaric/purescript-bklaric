@@ -52,6 +52,7 @@ foreign import _querySelector :: forall element. String -> element -> Effect (Nu
 foreign import _querySelectorAll :: forall element. String -> element -> Effect NodeList
 foreign import _getElementsByClassName :: forall element. String -> element -> Effect HtmlCollection
 foreign import _closest :: forall element. String -> element -> Effect (Nullable Element)
+foreign import _matches :: forall element. String -> element -> Effect Boolean
 foreign import _id :: forall element. element -> Effect String
 foreign import _setId :: forall element. String -> element -> Effect Unit
 foreign import _className :: forall element. element -> Effect String
@@ -148,6 +149,11 @@ getElementsByClassName' className' document = getElementsByClassName className' 
 
 closest :: forall element. Element element => String -> element -> Effect (Maybe Element)
 closest selector element = _closest selector element <#> toMaybe
+
+-- | Whether the element matches the selector, within its own tree: a selector doesn't reach
+-- | across a shadow root's boundary.
+matches :: forall element. Element element => String -> element -> Effect Boolean
+matches = _matches
 
 id :: forall element. Element element => element -> Effect String
 id = _id
